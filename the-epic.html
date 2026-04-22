@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Epic — A Journal of History and Elsewhere</title>
+<meta name="description" content="A personal notebook: Japanese, Chinese, Indian history, woodblock prints, travellers, drawing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0E1520;
+  --bg-deep: #080C14;
+  --paper: #F4EDE0;
+  --paper-dim: #D9CDB6;
+  --ink: #1A1714;
+  --muted: #8A9AAE;
+  --hairline: #2A3848;
+  --hairline-paper: #CFC2AC;
+  --accent: #C8A55B;
+  --vermillion: #B83A2D;
+  --indigo: #4A6B9B;
+  --display: 'Fraunces', 'Times New Roman', serif;
+  --body: 'Cormorant Garamond', Georgia, serif;
+  --jp: 'Noto Serif JP', serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+
+body {
+  background: var(--bg);
+  color: var(--paper);
+  font-family: var(--body);
+  font-size: 18px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--accent); color: var(--bg-deep); }
+
+/* === STARFIELD BACKGROUND === */
+.stars {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(74, 107, 155, 0.12), transparent 50%),
+    radial-gradient(ellipse at 80% 70%, rgba(200, 165, 91, 0.06), transparent 50%),
+    var(--bg);
+}
+.stars::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 15% 20%, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 45% 65%, rgba(255,255,255,0.4), transparent),
+    radial-gradient(1px 1px at 75% 25%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px 1px at 25% 85%, rgba(255,255,255,0.3), transparent),
+    radial-gradient(1px 1px at 85% 55%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px 1px at 55% 15%, rgba(255,255,255,0.3), transparent),
+    radial-gradient(1px 1px at 10% 75%, rgba(255,255,255,0.4), transparent),
+    radial-gradient(1px 1px at 95% 90%, rgba(255,255,255,0.3), transparent),
+    radial-gradient(1px 1px at 35% 45%, rgba(200,165,91,0.5), transparent),
+    radial-gradient(1px 1px at 65% 95%, rgba(255,255,255,0.4), transparent);
+  opacity: 0.8;
+  animation: twinkle 6s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* === HEADER === */
+.header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  padding: 1.8rem 4vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 20;
+  pointer-events: none;
+}
+.header > * { pointer-events: auto; }
+
+.brand {
+  font-family: var(--display);
+  font-weight: 300;
+  font-variation-settings: 'opsz' 144, 'SOFT' 100;
+  line-height: 1;
+}
+.brand .name {
+  display: block;
+  font-size: 1.9rem;
+  letter-spacing: 0.01em;
+  color: var(--paper);
+}
+.brand .name em { font-style: italic; color: var(--accent); font-weight: 400; }
+.brand .subtitle {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-family: var(--display);
+}
+
+.nav {
+  display: flex;
+  gap: 2rem;
+  font-family: var(--display);
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.nav button {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid transparent;
+  transition: color 0.35s ease, border-color 0.35s ease;
+}
+.nav button:hover, .nav button.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* === GLOBE CONTAINER === */
+.globe-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.9s cubic-bezier(0.7, 0, 0.3, 1);
+}
+.globe-stage.pushed { transform: translateX(-22vw); }
+
+#globe-canvas {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+#globe-canvas:active { cursor: grabbing; }
+
+.hint {
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--display);
+  font-size: 0.75rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-style: italic;
+  pointer-events: none;
+  opacity: 0;
+  animation: fadeIn 2s ease 1.5s forwards;
+}
+@keyframes fadeIn { to { opacity: 0.8; } }
+.hint::before, .hint::after {
+  content: '';
+  display: inline-block;
+  width: 40px;
+  height: 1px;
+  background: var(--muted);
+  vertical-align: middle;
+  margin: 0 1.2rem;
+  opacity: 0.5;
+}
+
+/* === SLIDING PANEL === */
+.panel {
+  position: fixed;
+  top: 0; right: 0;
+  width: 50vw;
+  height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  z-index: 15;
+  transform: translateX(100%);
+  transition: transform 0.9s cubic-bezier(0.7, 0, 0.3, 1);
+  overflow-y: auto;
+  box-shadow: -30px 0 80px rgba(0,0,0,0.5);
+  font-family: var(--body);
+}
+.panel.open { transform: translateX(0); }
+
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 0.15 0 0 0 0 0.10 0 0 0 0 0.05 0 0 0 0 0.07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.panel-inner {
+  position: relative;
+  padding: 4.5rem 5rem 6rem;
+  max-width: 720px;
+}
+
+.panel-close {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 1px solid var(--hairline-paper);
+  color: var(--ink);
+  cursor: pointer;
+  font-family: var(--display);
+  font-size: 1.2rem;
+  transition: border-color 0.3s, color 0.3s, transform 0.3s;
+}
+.panel-close:hover {
+  border-color: var(--vermillion);
+  color: var(--vermillion);
+  transform: rotate(90deg);
+}
+
+.panel-eyebrow {
+  font-family: var(--display);
+  font-size: 0.72rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--vermillion);
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+
+.panel-title {
+  font-family: var(--display);
+  font-size: clamp(3rem, 5vw, 4.8rem);
+  font-weight: 300;
+  font-variation-settings: 'opsz' 144, 'SOFT' 100;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.4em;
+  color: var(--ink);
+}
+.panel-title em { font-style: italic; color: var(--indigo); font-weight: 400; }
+
+.panel-jp {
+  font-family: var(--jp);
+  font-size: 1.3rem;
+  color: var(--muted);
+  letter-spacing: 0.3em;
+  margin-bottom: 2rem;
+  font-weight: 300;
+}
+
+.country-map {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  display: block;
+  margin: 1rem 0 3rem;
+}
+.country-map path, .country-map polygon {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+}
+
+.lead {
+  font-family: var(--display);
+  font-size: 1.55rem;
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--indigo);
+  font-variation-settings: 'opsz' 144;
+  margin-bottom: 2.5rem;
+  padding-left: 1.3rem;
+  border-left: 2px solid var(--vermillion);
+}
+
+.sub-section {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--hairline-paper);
+}
+.sub-section:first-of-type { border-top: none; padding-top: 0; }
+
+.sub-header {
+  display: flex;
+  align-items: baseline;
+  gap: 1.2rem;
+  margin-bottom: 1.2rem;
+}
+.sub-number {
+  font-family: var(--jp);
+  font-size: 1.6rem;
+  color: var(--vermillion);
+  font-weight: 300;
+}
+.sub-title {
+  font-family: var(--display);
+  font-size: 1.7rem;
+  font-weight: 400;
+  font-variation-settings: 'opsz' 144;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.panel p {
+  font-size: 1.08rem;
+  line-height: 1.75;
+  margin-bottom: 1.2rem;
+  color: var(--ink);
+}
+
+.placeholder {
+  margin-top: 1.2rem;
+  padding: 0.5rem 0 0.5rem 1.2rem;
+  border-left: 1px dashed var(--hairline-paper);
+  font-size: 0.92rem;
+  color: var(--muted);
+  font-style: italic;
+  font-family: var(--display);
+}
+
+/* === FULL-SCREEN OVERLAY === */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  color: var(--paper);
+  z-index: 25;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+  overflow-y: auto;
+}
+.overlay.open { opacity: 1; pointer-events: auto; }
+
+.overlay-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 7rem 5vw 6rem;
+  position: relative;
+}
+
+.overlay-close {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 1px solid var(--hairline);
+  color: var(--paper);
+  cursor: pointer;
+  font-family: var(--display);
+  font-size: 1.2rem;
+  transition: all 0.3s;
+}
+.overlay-close:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: rotate(90deg);
+}
+
+.overlay-eyebrow {
+  font-family: var(--display);
+  font-size: 0.72rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+}
+
+.overlay-title {
+  font-family: var(--display);
+  font-size: clamp(3.5rem, 7vw, 6rem);
+  font-weight: 300;
+  font-variation-settings: 'opsz' 144, 'SOFT' 100;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  margin-bottom: 2rem;
+}
+.overlay-title em { font-style: italic; color: var(--accent); font-weight: 400; }
+
+.overlay .lead {
+  color: var(--paper-dim);
+  border-left-color: var(--accent);
+}
+.overlay p { color: var(--paper-dim); }
+.overlay .sub-section { border-top-color: var(--hairline); }
+.overlay .sub-title { color: var(--paper); }
+.overlay .placeholder { border-left-color: var(--hairline); color: var(--muted); }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  margin-top: 2rem;
+}
+.contact-grid h3 {
+  font-family: var(--display);
+  font-size: 0.78rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+.contact-grid a {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.4rem;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--paper);
+  font-variation-settings: 'opsz' 144;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid transparent;
+  transition: color 0.3s, border-color 0.3s;
+  width: fit-content;
+}
+.contact-grid a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+@media (max-width: 900px) {
+  .header { padding: 1.2rem 5vw; flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .brand .name { font-size: 1.5rem; }
+  .nav { flex-wrap: wrap; gap: 1.2rem; font-size: 0.65rem; }
+  .panel { width: 100vw; }
+  .globe-stage.pushed { transform: none; }
+  .panel-inner { padding: 4rem 2rem 5rem; }
+  .overlay-inner { padding: 6rem 2rem 4rem; }
+  .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .hint { bottom: 1.5rem; font-size: 0.65rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<header class="header">
+  <div class="brand">
+    <span class="name">The <em>Epic</em></span>
+    <span class="subtitle">A Journal of History and Elsewhere</span>
+  </div>
+  <nav class="nav">
+    <button data-overlay="travels">Travels</button>
+    <button data-overlay="drawing">Drawing</button>
+    <button data-overlay="contact">Contact</button>
+  </nav>
+</header>
+
+<div class="globe-stage" id="globe-stage">
+  <canvas id="globe-canvas"></canvas>
+</div>
+
+<div class="hint">Click a glowing capital</div>
+
+<aside class="panel" id="panel">
+  <div class="panel-inner" id="panel-content"></div>
+</aside>
+
+<section class="overlay" id="overlay">
+  <div class="overlay-inner" id="overlay-content"></div>
+</section>
+
+<script>
+/* =========================================================
+   GLOBE
+   ========================================================= */
+const canvas = document.getElementById('globe-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, cx, cy, R;
+
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  W = canvas.clientWidth = window.innerWidth;
+  H = canvas.clientHeight = window.innerHeight;
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  cx = W / 2;
+  cy = H / 2;
+  R = Math.min(W, H) * 0.32;
+}
+window.addEventListener('resize', resize);
+resize();
+
+function latLngToVec(lat, lng) {
+  const phi = (90 - lat) * Math.PI / 180;
+  const theta = (lng + 180) * Math.PI / 180;
+  return {
+    x: -Math.sin(phi) * Math.cos(theta),
+    y:  Math.cos(phi),
+    z:  Math.sin(phi) * Math.sin(theta)
+  };
+}
+function rotateY(v, a) { const c = Math.cos(a), s = Math.sin(a); return { x: v.x*c + v.z*s, y: v.y, z: -v.x*s + v.z*c }; }
+function rotateX(v, a) { const c = Math.cos(a), s = Math.sin(a); return { x: v.x, y: v.y*c - v.z*s, z: v.y*s + v.z*c }; }
+function project(v) { return { x: cx + v.x * R, y: cy - v.y * R, z: v.z }; }
+
+const CONTINENTS = [
+  [[71,30],[70,60],[75,100],[70,140],[60,170],[45,145],[35,130],[30,120],[22,108],[10,100],[8,80],[23,68],[30,50],[38,27],[45,15],[58,10],[68,20],[71,30]],
+  [[35,-8],[32,10],[30,32],[15,40],[-5,42],[-20,36],[-34,20],[-30,15],[-15,10],[5,-5],[20,-17],[30,-10],[35,-8]],
+  [[70,-140],[68,-100],[60,-75],[45,-60],[30,-82],[18,-95],[28,-110],[55,-130],[65,-150],[70,-140]],
+  [[10,-75],[0,-50],[-15,-38],[-35,-55],[-50,-70],[-35,-72],[-20,-80],[-5,-81],[5,-78],[10,-75]],
+  [[-12,130],[-15,145],[-35,150],[-38,140],[-33,115],[-22,114],[-12,130]],
+  [[35,72],[28,77],[22,88],[12,80],[8,77],[15,73],[23,70],[28,68],[35,72]],
+  [[45,142],[42,141],[38,140],[34,136],[32,131],[34,135],[38,141],[42,143],[45,142]],
+];
+
+const COUNTRIES = [
+  { id: 'japan', name: 'Japan', lat: 36, lng: 138 },
+  { id: 'china', name: 'China', lat: 35, lng: 104 },
+  { id: 'india', name: 'India', lat: 21, lng: 79  }
+];
+
+function drawGraticule(rotY, rotX) {
+  ctx.strokeStyle = 'rgba(200, 165, 91, 0.12)';
+  ctx.lineWidth = 0.6;
+  for (let lat = -60; lat <= 60; lat += 30) {
+    ctx.beginPath();
+    let first = true;
+    for (let lng = -180; lng <= 180; lng += 4) {
+      let v = latLngToVec(lat, lng);
+      v = rotateY(v, rotY); v = rotateX(v, rotX);
+      if (v.z < -0.02) { first = true; continue; }
+      const p = project(v);
+      if (first) { ctx.moveTo(p.x, p.y); first = false; } else ctx.lineTo(p.x, p.y);
+    }
+    ctx.stroke();
+  }
+  for (let lng = -180; lng < 180; lng += 30) {
+    ctx.beginPath();
+    let first = true;
+    for (let lat = -85; lat <= 85; lat += 4) {
+      let v = latLngToVec(lat, lng);
+      v = rotateY(v, rotY); v = rotateX(v, rotX);
+      if (v.z < -0.02) { first = true; continue; }
+      const p = project(v);
+      if (first) { ctx.moveTo(p.x, p.y); first = false; } else ctx.lineTo(p.x, p.y);
+    }
+    ctx.stroke();
+  }
+}
+
+function drawContinents(rotY, rotX) {
+  for (const polygon of CONTINENTS) {
+    ctx.beginPath();
+    let first = true;
+    for (const [lat, lng] of polygon) {
+      let v = latLngToVec(lat, lng);
+      v = rotateY(v, rotY); v = rotateX(v, rotX);
+      if (v.z < -0.05) { first = true; continue; }
+      const p = project(v);
+      const alpha = Math.max(0.15, v.z * 0.9 + 0.3);
+      ctx.strokeStyle = `rgba(244, 237, 224, ${alpha})`;
+      ctx.lineWidth = 1;
+      if (first) { ctx.moveTo(p.x, p.y); first = false; } else ctx.lineTo(p.x, p.y);
+    }
+    ctx.stroke();
+  }
+}
+
+let markerPositions = [];
+function drawMarkers(rotY, rotX, time) {
+  markerPositions = [];
+  for (const c of COUNTRIES) {
+    let v = latLngToVec(c.lat, c.lng);
+    v = rotateY(v, rotY); v = rotateX(v, rotX);
+    if (v.z < 0) continue;
+    const p = project(v);
+    const pulse = 0.5 + 0.5 * Math.sin(time * 0.003 + c.lat);
+
+    const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 22);
+    grad.addColorStop(0, `rgba(200, 165, 91, ${0.55 * pulse})`);
+    grad.addColorStop(1, 'rgba(200, 165, 91, 0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 22, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#E8C876';
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = 'rgba(232, 200, 118, 0.6)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 6 + pulse * 2, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.fillStyle = 'rgba(244, 237, 224, 0.75)';
+    ctx.font = '400 12px Fraunces, serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(c.name, p.x + 12, p.y + 4);
+
+    markerPositions.push({ ...c, sx: p.x, sy: p.y });
+  }
+}
+
+function drawSphereEdge() {
+  const grad = ctx.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 1.1);
+  grad.addColorStop(0, 'rgba(74, 107, 155, 0)');
+  grad.addColorStop(0.6, 'rgba(74, 107, 155, 0.15)');
+  grad.addColorStop(1, 'rgba(74, 107, 155, 0)');
+  ctx.fillStyle = grad;
+  ctx.beginPath(); ctx.arc(cx, cy, R * 1.15, 0, Math.PI * 2); ctx.fill();
+
+  ctx.fillStyle = 'rgba(8, 12, 20, 0.5)';
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+
+  ctx.strokeStyle = 'rgba(200, 165, 91, 0.3)';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+}
+
+let rotY = Math.PI * 1.3;
+let rotX = -0.35;
+let autoRotate = true;
+
+function frame(t) {
+  ctx.clearRect(0, 0, W, H);
+  if (autoRotate) rotY += 0.0015;
+  drawSphereEdge();
+  drawGraticule(rotY, rotX);
+  drawContinents(rotY, rotX);
+  drawMarkers(rotY, rotX, t);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+canvas.addEventListener('mousemove', (e) => {
+  let over = false;
+  for (const m of markerPositions) {
+    const dx = e.clientX - m.sx, dy = e.clientY - m.sy;
+    if (dx*dx + dy*dy < 196) { over = true; break; }
+  }
+  canvas.style.cursor = over ? 'pointer' : 'grab';
+});
+
+canvas.addEventListener('click', (e) => {
+  for (const m of markerPositions) {
+    const dx = e.clientX - m.sx, dy = e.clientY - m.sy;
+    if (dx*dx + dy*dy < 400) { openCountry(m.id); return; }
+  }
+});
+
+let dragging = false, lastX = 0, lastY = 0;
+canvas.addEventListener('mousedown', (e) => { dragging = true; autoRotate = false; lastX = e.clientX; lastY = e.clientY; });
+window.addEventListener('mouseup', () => { dragging = false; setTimeout(() => autoRotate = true, 3000); });
+window.addEventListener('mousemove', (e) => {
+  if (!dragging) return;
+  rotY += (e.clientX - lastX) * 0.005;
+  rotX += (e.clientY - lastY) * 0.005;
+  rotX = Math.max(-1.2, Math.min(1.2, rotX));
+  lastX = e.clientX; lastY = e.clientY;
+});
+
+/* =========================================================
+   CONTENT (English)
+   ========================================================= */
+
+const COUNTRY_MAPS = {
+  japan: `<svg class="country-map" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+    <path d="M 120 30 Q 145 25 160 45 Q 170 65 155 80 Q 135 88 115 75 Q 108 55 120 30 Z"/>
+    <path d="M 105 95 Q 130 100 145 120 Q 155 145 150 170 Q 135 185 110 180 Q 85 170 70 155 Q 60 135 65 115 Q 80 98 105 95 Z"/>
+    <path d="M 70 195 Q 85 195 92 205 Q 90 218 75 218 Q 62 213 70 195 Z"/>
+    <path d="M 40 200 Q 60 205 65 225 Q 60 250 40 255 Q 22 250 18 228 Q 22 205 40 200 Z"/>
+    <circle cx="15" cy="275" r="2" fill="currentColor" stroke="none"/>
+    <circle cx="25" cy="283" r="2" fill="currentColor" stroke="none"/>
+    <circle cx="35" cy="290" r="2" fill="currentColor" stroke="none"/>
+  </svg>`,
+
+  china: `<svg class="country-map" viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
+    <path d="M 40 90 Q 55 60 90 50 Q 125 40 160 45 Q 195 40 225 55 Q 255 55 280 70 Q 295 90 290 115 Q 285 135 265 145 Q 250 165 255 185 Q 240 200 210 195 Q 180 200 155 190 Q 130 195 110 180 Q 85 180 70 165 Q 55 150 50 130 Q 35 110 40 90 Z"/>
+    <path d="M 275 155 Q 282 155 283 170 Q 280 182 273 180 Q 270 170 275 155 Z"/>
+    <path d="M 215 200 Q 225 200 227 210 Q 222 218 213 215 Q 210 207 215 200 Z"/>
+  </svg>`,
+
+  india: `<svg class="country-map" viewBox="0 0 220 280" xmlns="http://www.w3.org/2000/svg">
+    <path d="M 55 40 Q 80 30 110 32 Q 140 30 170 45 Q 185 55 180 75 Q 175 95 165 110 Q 155 130 148 150 Q 140 175 128 195 Q 115 220 105 240 Q 95 255 90 240 Q 80 215 72 190 Q 60 165 50 140 Q 40 115 42 90 Q 45 60 55 40 Z"/>
+    <path d="M 110 250 Q 120 252 122 265 Q 115 275 108 270 Q 104 258 110 250 Z"/>
+  </svg>`
+};
+
+const CONTENT = {
+  japan: {
+    eyebrow: 'The Archipelago',
+    title: 'Japan',
+    jp: '日本',
+    lead: 'Three threads held for years: a medieval age barely taught in our schools, a popular art that became universal, and a faith passed on in secret.',
+    subs: [
+      {
+        num: '一',
+        title: 'Medieval History',
+        body: `<p>From the Heian court to the civil wars of the Sengoku period, medieval Japan spans nearly seven centuries. A world of monks, samurai, poets, and regents.</p>
+               <div class="placeholder">To be filled in: Heian, Kamakura, Muromachi, Sengoku, Edo. Reading notes, key dates, figures.</div>`
+      },
+      {
+        num: '二',
+        title: 'Woodblock Prints',
+        body: `<p><em>Ukiyo-e</em>, pictures of the floating world, began as street art. Then came Hokusai, then Hiroshige, and the West discovered that everything could be said through a wave or a sudden shower.</p>
+               <div class="placeholder">To be filled in: Hokusai, Hiroshige, Utamaro, Sharaku. Image gallery to insert.</div>`
+      },
+      {
+        num: '三',
+        title: 'Christianity in Japan',
+        body: `<p>From Francis Xavier's arrival in 1549 to the rediscovery at Nagasaki in 1865: three centuries of faith, two of them spent in the strictest secrecy. Without priests, without books, the <em>kakure kirishitan</em> passed on what they could.</p>
+               <div class="placeholder">To be filled in: Xavier, Valignano, the martyrs, Endō Shūsaku.</div>`
+      }
+    ]
+  },
+  china: {
+    eyebrow: 'The Middle Kingdom',
+    title: 'China',
+    jp: '中国',
+    lead: 'Four millennia of written continuity, rare in the history of civilisations. Everything here is a matter of dynasties, scholars, and rivers.',
+    subs: [
+      {
+        num: '一',
+        title: 'History',
+        body: `<p>From the Zhou to the Qing, from the Han to the Tang, China must be read in layers. Each dynasty begins again, and yet nothing is lost.</p>
+               <div class="placeholder">To be filled in: dynasties, Silk Roads, great figures, ruptures.</div>`
+      }
+    ]
+  },
+  india: {
+    eyebrow: 'The Subcontinent',
+    title: 'India',
+    jp: '印度',
+    lead: 'Land of kings, monks, and merchants. India has received and given more than any other crossroads of the ancient world.',
+    subs: [
+      {
+        num: '一',
+        title: 'History',
+        body: `<p>From the Maurya to the Mughals, from Buddhism along the Ganges to the Delhi Sultanate. A history that is also one of encounters: Xuanzang, Al-Biruni, the trading companies.</p>
+               <div class="placeholder">To be filled in: dynasties, religions, cultural encounters.</div>`
+      }
+    ]
+  }
+};
+
+const OVERLAY_CONTENT = {
+  travels: {
+    eyebrow: 'Off the maps',
+    title: '<em>Travels</em> & Travellers',
+    lead: 'To read the travellers is to learn how to look. It is to stand behind the shoulder of someone who goes before us by a few centuries.',
+    body: `<div class="sub-section">
+             <div class="sub-header"><span class="sub-number">一</span><h3 class="sub-title">Marco Polo</h3></div>
+             <div class="placeholder">To be filled in.</div>
+           </div>
+           <div class="sub-section">
+             <div class="sub-header"><span class="sub-number">二</span><h3 class="sub-title">Xuanzang</h3></div>
+             <div class="placeholder">To be filled in.</div>
+           </div>
+           <div class="sub-section">
+             <div class="sub-header"><span class="sub-number">三</span><h3 class="sub-title">Ibn Battuta</h3></div>
+             <div class="placeholder">To be filled in.</div>
+           </div>
+           <div class="sub-section">
+             <div class="sub-header"><span class="sub-number">四</span><h3 class="sub-title">Bashō</h3></div>
+             <div class="placeholder">To be filled in.</div>
+           </div>
+           <div class="sub-section">
+             <div class="sub-header"><span class="sub-number">五</span><h3 class="sub-title">Pierre Loti</h3></div>
+             <div class="placeholder">To be filled in.</div>
+           </div>`
+  },
+  drawing: {
+    eyebrow: 'The hand that follows the eye',
+    title: '<em>Drawing</em>',
+    lead: 'A few pages, a few attempts. Without pretension and without school.',
+    body: `<div class="placeholder">To be filled in: image gallery. Insert scans or photographs of your drawings here.</div>`
+  },
+  contact: {
+    eyebrow: 'Correspondence',
+    title: '<em>Contact</em>',
+    lead: 'For any correspondence, kindly write to the author.',
+    body: `<div class="contact-grid">
+             <div>
+               <h3>Name</h3>
+               <p style="font-family: var(--display); font-size: 1.4rem; font-style: italic; color: var(--paper-dim);">Elisée Toé</p>
+             </div>
+             <div>
+               <h3>Online</h3>
+               <a href="https://www.linkedin.com/in/elisee-toe" target="_blank" rel="noopener">LinkedIn</a>
+               <a href="https://github.com/Kukai-7" target="_blank" rel="noopener">GitHub · Kukai-7</a>
+             </div>
+           </div>`
+  }
+};
+
+const panel = document.getElementById('panel');
+const panelContent = document.getElementById('panel-content');
+const stage = document.getElementById('globe-stage');
+
+function openCountry(id) {
+  const c = CONTENT[id];
+  if (!c) return;
+  closeOverlay();
+  panelContent.innerHTML = `
+    <button class="panel-close" onclick="closePanel()" aria-label="Close">✕</button>
+    <div class="panel-eyebrow">${c.eyebrow}</div>
+    <h2 class="panel-title">${c.title}</h2>
+    <div class="panel-jp">${c.jp}</div>
+    ${COUNTRY_MAPS[id] || ''}
+    <p class="lead">${c.lead}</p>
+    ${c.subs.map(s => `
+      <div class="sub-section">
+        <div class="sub-header">
+          <span class="sub-number">${s.num}</span>
+          <h3 class="sub-title">${s.title}</h3>
+        </div>
+        ${s.body}
+      </div>
+    `).join('')}
+  `;
+  panel.classList.add('open');
+  stage.classList.add('pushed');
+}
+
+function closePanel() {
+  panel.classList.remove('open');
+  stage.classList.remove('pushed');
+}
+window.closePanel = closePanel;
+
+const overlay = document.getElementById('overlay');
+const overlayContent = document.getElementById('overlay-content');
+
+function openOverlay(id) {
+  const c = OVERLAY_CONTENT[id];
+  if (!c) return;
+  closePanel();
+  overlayContent.innerHTML = `
+    <button class="overlay-close" onclick="closeOverlay()" aria-label="Close">✕</button>
+    <div class="overlay-eyebrow">${c.eyebrow}</div>
+    <h2 class="overlay-title">${c.title}</h2>
+    <p class="lead">${c.lead}</p>
+    ${c.body}
+  `;
+  overlay.classList.add('open');
+  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+  document.querySelector(`.nav button[data-overlay="${id}"]`)?.classList.add('active');
+}
+
+function closeOverlay() {
+  overlay.classList.remove('open');
+  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+}
+window.closeOverlay = closeOverlay;
+
+document.querySelectorAll('.nav button').forEach(btn => {
+  btn.addEventListener('click', () => openOverlay(btn.dataset.overlay));
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { closePanel(); closeOverlay(); }
+});
+</script>
+
+</body>
+</html>
