@@ -450,6 +450,7 @@ a { color: inherit; text-decoration: none; }
   .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
   .hint { bottom: 1.5rem; font-size: 0.65rem; }
 }
+.workTile{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1em;padding:1.3em 0;border-top:1px solid var(--hairline);text-decoration:none;color:inherit;font-size:1.03rem;line-height:1.5;transition:padding .25s}.workTile i{font:2rem 'Noto Serif JP',serif;color:var(--accent)}.workTile b{display:block;font:1.45rem var(--display);margin-bottom:5px}.workTile:hover,.workTile:focus-visible{padding-left:.6em;color:var(--accent)}.nav button[data-overlay="works"]{color:var(--accent)}
 </style>
 </head>
 <body>
@@ -461,10 +462,10 @@ a { color: inherit; text-decoration: none; }
     <span class="name">The <em>Epic</em></span>
     <span class="subtitle">A Journal of History and Elsewhere</span>
   </div>
-  <nav class="nav">
+  <nav class="nav"><button data-overlay="works">Selected work</button>
     <button data-overlay="travels">Travels</button>
     <button data-overlay="drawing">Drawing</button>
-    <button data-overlay="contact">Contact</button>
+    <button data-overlay="contact">Archive</button>
   </nav>
 </header>
 
@@ -720,7 +721,7 @@ const CONTENT = {
         num: '二',
         title: 'Woodblock Prints',
         body: `<p><em>Ukiyo-e</em>, pictures of the floating world, began as street art. Then came Hokusai, then Hiroshige, and the West discovered that everything could be said through a wave or a sudden shower.</p>
-               <div class="placeholder">To be filled in: Hokusai, Hiroshige, Utamaro, Sharaku. Image gallery to insert.</div>`
+               <a class="workTile" href="https://kukai-7.github.io/tokaido/"><i>東</i><span><b>Tōkaidō</b>I follow the road through Hiroshige’s prints. Look for the changes in weather between stations.</span><span>↗</span></a><a class="workTile" href="https://kukai-7.github.io/hundred-aspects-of-the-moon/"><i>月</i><span><b>One Hundred Aspects of the Moon</b>I compare the ways Yoshitoshi uses moonlight to tell a story.</span><span>↗</span></a>`
       },
       {
         num: '三',
@@ -761,6 +762,7 @@ const CONTENT = {
 };
 
 const OVERLAY_CONTENT = {
+ works:{eyebrow:'Old records, new decisions',title:'<em>Selected</em> work',lead:'What changes when I place two records side by side? I started with prints and found myself asking the same question about markets.',body:`<a class="workTile" href="https://kukai-7.github.io/tokaido/"><i>東</i><span><b>Tōkaidō</b>I follow the road through Hiroshige’s prints. Look for the changes in weather between stations.</span><span>↗</span></a><a class="workTile" href="https://kukai-7.github.io/hundred-aspects-of-the-moon/"><i>月</i><span><b>One Hundred Aspects of the Moon</b>I compare the ways Yoshitoshi uses moonlight to tell a story.</span><span>↗</span></a><a class="workTile" href="https://huggingface.co/spaces/Kukai-7/boj-tone-tracker"><i>波</i><span><b>BoJ Tone Tracker</b>I read policy statements alongside the monthly range of the Nikkei 225 and its implied volatility.</span><span>↗</span></a><a class="workTile" href="https://huggingface.co/spaces/Kukai-7/industrial-data-valuation-demo"><i>数</i><span><b>Industrial Data Valuation</b>I test how the cost of downtime changes the ranking of three datasets.</span><span>↗</span></a>`},
   travels: {
     eyebrow: 'Off the maps',
     title: '<em>Travels</em> & Travellers',
@@ -793,20 +795,8 @@ const OVERLAY_CONTENT = {
     body: `<div class="placeholder">To be filled in: image gallery. Insert scans or photographs of your drawings here.</div>`
   },
   contact: {
-    eyebrow: 'Correspondence',
-    title: '<em>Contact</em>',
-    lead: 'For any correspondence, kindly write to the author.',
-    body: `<div class="contact-grid">
-             <div>
-               <h3>Name</h3>
-               <p style="font-family: var(--display); font-size: 1.4rem; font-style: italic; color: var(--paper-dim);">Elisée Toé</p>
-             </div>
-             <div>
-               <h3>Online</h3>
-               <a href="https://www.linkedin.com/in/elisee-toe" target="_blank" rel="noopener">LinkedIn</a>
-               <a href="https://github.com/Kukai-7" target="_blank" rel="noopener">GitHub · Kukai-7</a>
-             </div>
-           </div>`
+    eyebrow:'Open notebooks',title:'<em>Research</em> archive',lead:'I keep the code and the interactive experiments in two places.',
+    body:`<div class="contact-grid"><a href="https://github.com/Kukai-7">GitHub ↗</a><a href="https://huggingface.co/Kukai-7">Hugging Face ↗</a></div>`
   }
 };
 
