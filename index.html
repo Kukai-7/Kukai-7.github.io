@@ -451,6 +451,7 @@ a { color: inherit; text-decoration: none; }
   .hint { bottom: 1.5rem; font-size: 0.65rem; }
 }
 .workTile{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1em;padding:1.3em 0;border-top:1px solid var(--hairline);text-decoration:none;color:inherit;font-size:1.03rem;line-height:1.5;transition:padding .25s}.workTile i{font:2rem 'Noto Serif JP',serif;color:var(--accent)}.workTile b{display:block;font:1.45rem var(--display);margin-bottom:5px}.workTile:hover,.workTile:focus-visible{padding-left:.6em;color:var(--accent)}.nav button[data-overlay="works"]{color:var(--accent)}
+ .readingNote{border-left:2px solid var(--accent);padding-left:1em;font-size:1.08rem;line-height:1.65}.nav button:focus-visible,.workTile:focus-visible{outline:2px solid var(--accent);outline-offset:4px}@media(max-width:600px){.workTile{gap:.65em;font-size:1rem}.workTile b{font-size:1.24rem}.nav{gap:.85rem}.hint{width:90vw;text-align:center;letter-spacing:.14em}}
 </style>
 </head>
 <body>
@@ -473,7 +474,7 @@ a { color: inherit; text-decoration: none; }
   <canvas id="globe-canvas"></canvas>
 </div>
 
-<div class="hint">Click a glowing capital</div>
+<div class="hint">Choose a point on the globe</div>
 
 <aside class="panel" id="panel">
   <div class="panel-inner" id="panel-content"></div>
@@ -715,7 +716,7 @@ const CONTENT = {
         num: '一',
         title: 'Medieval History',
         body: `<p>From the Heian court to the civil wars of the Sengoku period, medieval Japan spans nearly seven centuries. A world of monks, samurai, poets, and regents.</p>
-               <div class="placeholder">To be filled in: Heian, Kamakura, Muromachi, Sengoku, Edo. Reading notes, key dates, figures.</div>`
+               <p class="readingNote">I start with a practical question. If a land dispute reached two different courts, which records would each side bring?</p>`
       },
       {
         num: '二',
@@ -727,7 +728,7 @@ const CONTENT = {
         num: '三',
         title: 'Christianity in Japan',
         body: `<p>From Francis Xavier's arrival in 1549 to the rediscovery at Nagasaki in 1865: three centuries of faith, two of them spent in the strictest secrecy. Without priests, without books, the <em>kakure kirishitan</em> passed on what they could.</p>
-               <div class="placeholder">To be filled in: Xavier, Valignano, the martyrs, Endō Shūsaku.</div>`
+               <p class="readingNote">I look for the small objects and repeated gestures that carried a religious practice across generations.</p>`
       }
     ]
   },
@@ -741,7 +742,7 @@ const CONTENT = {
         num: '一',
         title: 'History',
         body: `<p>From the Zhou to the Qing, from the Han to the Tang, China must be read in layers. Each dynasty begins again, and yet nothing is lost.</p>
-               <div class="placeholder">To be filled in: dynasties, Silk Roads, great figures, ruptures.</div>`
+               <p class="readingNote">I read disaster records alongside fiscal evidence. Where does a gap in the record reflect a missing report rather than a quiet year?</p>`
       }
     ]
   },
@@ -755,7 +756,7 @@ const CONTENT = {
         num: '一',
         title: 'History',
         body: `<p>From the Maurya to the Mughals, from Buddhism along the Ganges to the Delhi Sultanate. A history that is also one of encounters: Xuanzang, Al-Biruni, the trading companies.</p>
-               <div class="placeholder">To be filled in: dynasties, religions, cultural encounters.</div>`
+               <p class="readingNote">I follow routes between ports, monasteries and courts. A route drawn on a map tells me little until I know who could travel it.</p>`
       }
     ]
   }
@@ -769,30 +770,30 @@ const OVERLAY_CONTENT = {
     lead: 'To read the travellers is to learn how to look. It is to stand behind the shoulder of someone who goes before us by a few centuries.',
     body: `<div class="sub-section">
              <div class="sub-header"><span class="sub-number">一</span><h3 class="sub-title">Marco Polo</h3></div>
-             <div class="placeholder">To be filled in.</div>
+             <p class="readingNote">I mark the moments when a merchant starts counting. What does he measure in days, in money or in the number of people he sees?</p>
            </div>
            <div class="sub-section">
              <div class="sub-header"><span class="sub-number">二</span><h3 class="sub-title">Xuanzang</h3></div>
-             <div class="placeholder">To be filled in.</div>
+             <p class="readingNote">I trace the journeys between monasteries. I want to know which places mattered enough for a traveller to record their libraries.</p>
            </div>
            <div class="sub-section">
              <div class="sub-header"><span class="sub-number">三</span><h3 class="sub-title">Ibn Battuta</h3></div>
-             <div class="placeholder">To be filled in.</div>
+             <p class="readingNote">I compare the hospitality a traveller describes with the obligations that come with it. Who pays for a long journey?</p>
            </div>
            <div class="sub-section">
              <div class="sub-header"><span class="sub-number">四</span><h3 class="sub-title">Bashō</h3></div>
-             <div class="placeholder">To be filled in.</div>
+             <p class="readingNote">I read a passage twice, once for the road and once for the poem. The distance between those two versions is often the interesting part.</p>
            </div>
            <div class="sub-section">
              <div class="sub-header"><span class="sub-number">五</span><h3 class="sub-title">Pierre Loti</h3></div>
-             <div class="placeholder">To be filled in.</div>
+             <p class="readingNote">I underline the details the narrator finds unfamiliar, then ask what they reveal about his own expectations.</p>
            </div>`
   },
   drawing: {
     eyebrow: 'The hand that follows the eye',
     title: '<em>Drawing</em>',
-    lead: 'A few pages, a few attempts. Without pretension and without school.',
-    body: `<div class="placeholder">To be filled in: image gallery. Insert scans or photographs of your drawings here.</div>`
+    lead: 'I use drawing as a way to slow down and look again.',
+    body: `<p class="readingNote">I start by tracing a single line across two prints. In one it might be a road. In the other it might be the edge of a sleeve. Where does it lead the eye?</p>`
   },
   contact: {
     eyebrow:'Open notebooks',title:'<em>Research</em> archive',lead:'I keep the code and the interactive experiments in two places.',
@@ -867,6 +868,7 @@ document.querySelectorAll('.nav button').forEach(btn => {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') { closePanel(); closeOverlay(); }
 });
+const showLinkedWork=()=>{if(location.hash==='#work')openOverlay('works')};showLinkedWork();window.addEventListener('hashchange',showLinkedWork);
 </script>
 
 </body>
